@@ -149,6 +149,25 @@ about what a write costs. That holds for RAM-backed framebuffers, where a read i
 slice arithmetic. Implement this trait where reads are cheap, and override
 `read_area` with a block copy whenever the target allows it.
 
+## Compatibility
+
+A driver and a renderer only work together when both use the same
+`ReadbackTarget`, so the trait is meant to stay on `0.1`. Depend on it as:
+
+```toml
+embedded-graphics-readback = "0.1"
+```
+
+Within `0.1.x`:
+
+- New `ReadbackTarget` methods come with a default body.
+- Existing methods, supertraits and bounds do not change.
+- Other additions go in separate traits, like `ReadbackTargetExt`.
+
+CI checks each change against the published release with
+[`cargo-semver-checks`]. A new `embedded-graphics-core` minor version is the
+expected reason for a `0.2`.
+
 ## no_std
 
 `#![no_std]`, with `embedded-graphics-core` as its only required dependency. The
@@ -163,3 +182,4 @@ Licensed under either of MIT or Apache-2.0 at your option.
 [`DrawTargetExt`]: https://docs.rs/embedded-graphics/latest/embedded_graphics/draw_target/trait.DrawTargetExt.html
 [`read_area`]: https://docs.rs/embedded-graphics-readback/latest/embedded_graphics_readback/trait.ReadbackTarget.html#method.read_area
 [`GetPixel::pixel`]: https://docs.rs/embedded-graphics-core/latest/embedded_graphics_core/image/trait.GetPixel.html#tymethod.pixel
+[`cargo-semver-checks`]: https://github.com/obi1kenobi/cargo-semver-checks
